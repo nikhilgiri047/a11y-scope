@@ -1,0 +1,11 @@
+{
+  "name": "a11y-scope",
+  "version": "1.0.0",
+  "description": "HTML accessibility auditor: 12 WCAG rules, ARIA checks, contrast analysis, health scoring",
+  "main": "analyzer/engine.js",
+  "scripts": {
+    "test": "node tests/audit.test.js",
+    "ui": "npx serve ui -l 3004"
+  },
+  "license": "MIT"
+}

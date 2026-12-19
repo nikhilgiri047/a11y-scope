@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>a11y-scope - Accessibility Analyzer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    .wcag-gauge { height: 10px; border-radius: 5px; overflow: hidden; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen">
+  <header class="bg-white border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="text-xl font-semibold">a11y-scope</h1>
+        <p class="text-sm text-gray-500">HTML Accessibility Auditor</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <select class="bg-gray-100 border border-gray-300 rounded-lg px-3 py-1 text-sm">
+          <option>All Rules</option>
+          <option>WCAG 2.1</option>
+          <option>ARIA</option>
+          <option>Contrast</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="px-6 pb-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Compliance Score -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+          <h3 class="text-lg font-medium text-gray-900 mb-4">WCAG Compliance Score</h3>
+          <div class="wcag-gauge bg-gray-200" style="width: 100%"><div class="wcag-gauge bg-green-500" style="width: 82%"></div><span class="text-xs text-gray-500 ml-2">82/100</span></div>
+          <p class="text-gray-500 mt-2">Level AA</p>
+        </div>
+
+        <!-- Rule Distribution -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+          <h3 class="text-lg font-medium text-gray-900 mb-4">Rule Distribution</h3>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">Passed</span><span class="text-gray-400">85</span></div>
+            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">Warnings</span><span class="text-gray-400">12</span></div>
+            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">Failed</span><span class="text-gray-400">8</span></div>
+          </div>
+        </div>
+
+        <!-- Issue Summary -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+          <h3 class="text-lg font-medium text-gray-900 mb-4">Issue Summary</h3>
+          <ul class="list-disc list-inside text-slate-400 space-y-1">
+            <li>Color contrast: 5 issues</li>
+            <li>Missing alt text: 3 issues</li>
+            <li>ARIA labels: 2 issues</li>
+            <li>Focus order: 1 issue</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6">
+        <!-- WCAG Details -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+          <h3 class="text-lg font-medium text-gray-900 mb-4">WCAG 2.1 Details</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">1.4.3 Contrast</span><span class="text-gray-400">AA: 4.5:1</span></div>
+            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">2.4.3 Focus Order</span><span class="text-gray-400">Pass</span></div>
+            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">1.1.1 Non-text Content</span><span class="text-gray-400">85% done</span></div>
+            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">4.1.2 Name, Role, Value</span><span class="text-gray-400">92% done</span></div>
+          </div>
+        </div>
+
+        <!-- Browser Support -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+          <h3 class="text-lg font-medium text-gray-900 mb-4">Browser Support</h3>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">Chrome</span><span class="text-gray-400">✓</span></div>
+            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">Firefox</span><span class="text-gray-400">✓</span></div>
+            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">Safari</span><span class="text-gray-400">✓</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-gray-100 text-xs text-gray-500 py-4 px-6 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto">
+      <p>a11y-scope v1.0.0 · 8 WCAG rules · <a href="#" class="text-blue-600 hover:underline">Export report</a></p>
+    </div>
+  </footer>
+</body>
+</html>
