@@ -41,7 +41,7 @@ function validateAriaAttributes(element) {
   const issues = [];
   const required = ['aria-label', 'aria-labelledby', 'aria-describedby'];
   
-  required.forEach attr => {
+  required.forEach(attr => {
     if (!element.getAttribute(attr)) {
       issues.push(`Missing ${attr}`);
     }
