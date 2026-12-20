@@ -13,8 +13,18 @@ Audit any HTML page for WCAG accessibility issues — offline, in one command. a
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/overview.png" alt="a11y-scope dashboard showing a WCAG compliance score, rule distribution, and issue summary" width="100%" />
+  <img src="docs/screenshots/overview.png" alt="a11y-scope dashboard: WCAG score 82/100, rule distribution (85 passed, 12 warnings, 8 failed), and issue summary with severity filters" width="100%" />
 </p>
+
+### What you'll get
+
+Run a11y-scope on any HTML page and receive:
+
+- A **0-100 accessibility health score** with severity breakdown
+- **12 WCAG 2.1 rule checks** (contrast, alt text, labels, landmarks, ARIA, focus order, tabindex, autoplay)
+- **Plain-English findings** with exact element locations and fix hints
+- **JSON output** for CI pipelines and report generation
+- **Local dashboard** with light/dark themes and filterable issue list
 
 ## Contents
 
@@ -148,6 +158,20 @@ The local dashboard (`ui/dashboard.html`) shows the score, rule distribution, is
 - Input is HTML only; other formats are not supported.
 - The dashboard shows sample data; connect it to your own audit results to see real numbers.
 
+## See it in action
+
+```json
+{
+  "score": 45,
+  "wcagLevel": "Fail",
+  "stats": { "total": 6, "critical": 1, "high": 2, "medium": 3, "low": 0, "rules": 12 },
+  "issues": [
+    { "rule": "A11Y001", "name": "Missing alt text", "wcag": "1.1.1", "severity": "critical", "message": "Image missing alt attribute" },
+    { "rule": "A11Y004", "name": "Missing document language", "wcag": "3.1.1", "severity": "high", "message": "Document missing lang attribute on <html>" }
+  ]
+}
+```
+
 ## Documentation
 
 - [PRIOR_ART.md](PRIOR_ART.md) — prior art and where this project adds value
@@ -179,6 +203,12 @@ Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) fi
 npm install
 npm test
 ```
+
+## Star history
+
+<p align="center">
+  <a href="https://star-history.com/#nikhilgiri047/a11y-scope&Date"><img src="https://api.star-history.com/svg?repos=nikhilgiri047/a11y-scope&type=Date" alt="Star history chart" width="600" /></a>
+</p>
 
 ## License
 
