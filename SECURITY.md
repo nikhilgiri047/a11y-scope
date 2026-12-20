@@ -2,7 +2,8 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, please report it by emailing security@example.com.
+If you discover a security vulnerability, please open a private security advisory on GitHub:
+https://github.com/nikhilgiri047/a11y-scope/security/advisories/new
 
 ## Supported Versions
 

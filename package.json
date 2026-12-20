@@ -1,11 +1,27 @@
 {
   "name": "a11y-scope",
   "version": "1.0.0",
-  "description": "HTML accessibility auditor: 12 WCAG rules, ARIA checks, contrast analysis, health scoring",
+  "description": "Offline HTML accessibility auditor: 12 WCAG 2.1 rules, ARIA checks, color contrast analysis, and a 0-100 health score.",
   "main": "analyzer/engine.js",
   "scripts": {
     "test": "node tests/audit.test.js",
     "ui": "npx serve ui -l 3004"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "audit",
+    "contrast",
+    "aria",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nikhilgiri047/a11y-scope.git"
   },
   "license": "MIT"
 }

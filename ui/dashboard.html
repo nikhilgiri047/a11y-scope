@@ -3,93 +3,241 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>a11y-scope - Accessibility Analyzer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="color-scheme" content="light dark">
+  <title>a11y-scope - Accessibility Auditor</title>
   <style>
-    body { font-family: 'DM Sans', sans-serif; }
-    .wcag-gauge { height: 10px; border-radius: 5px; overflow: hidden; }
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0b1720;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #6366f1;
+      --accent-2: #0ea5e9;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --shadow: 0 1px 2px rgba(15,23,42,0.04), 0 1px 3px rgba(15,23,42,0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1220;
+        --surface: #111a2e;
+        --surface-2: #1a2540;
+        --text: #e6eaf2;
+              --text-muted: #b6c2d9; --border: #2a3655;
+        --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.5);
+      }
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa; --surface: #ffffff; --surface-2: #f1f5f9; --text: #0b1720;
+      --text-muted: #64748b; --border: #e2e8f0; --shadow: 0 1px 2px rgba(15,23,42,0.04), 0 1px 3px rgba(15,23,42,0.06);
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1220; --surface: #111a2e; --surface-2: #1a2540; --text: #eef2fa;
+      --text-muted: #b6c2d9; --border: #2a3655; --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.5);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 200ms ease, color 200ms ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body, .card, .chip, .gauge > div { transition: none !important; animation: none !important; }
+    }
+    a { color: var(--accent-2); }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 13px; font-weight: 500;
+      cursor: pointer; user-select: none;
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+    .chip:hover { transform: translateY(-1px); }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .chip:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+    .gauge { height: 12px; border-radius: 999px; overflow: hidden; background: var(--surface-2); }
+    .gauge > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width 600ms ease; }
+    .title { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 600; }
+    .big { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .issue { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .issue:last-child { border-bottom: none; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+    .dot.critical { background: var(--rose); }
+    .dot.high { background: var(--amber); }
+    .dot.medium { background: var(--accent-2); }
+    .dot.low { background: var(--text-muted); }
+    .grid { display: grid; gap: 16px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .toggle {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 13px; font-weight: 500;
+    }
+    .toggle:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+    @media (max-width: 720px) {
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .big { font-size: 36px; }
+    }
+    @media (max-width: 360px) {
+      .wrap { padding: 0 12px; }
+      .card { padding: 14px; }
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    .fade-in { animation: fade 400ms ease both; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   </style>
 </head>
-<body class="bg-gray-50 text-gray-900 min-h-screen">
-  <header class="bg-white border-b border-gray-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+<body>
+  <header>
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;">
       <div>
-        <h1 class="text-xl font-semibold">a11y-scope</h1>
-        <p class="text-sm text-gray-500">HTML Accessibility Auditor</p>
+        <span class="title">a11y-scope</span>
+        <span class="muted" style="margin-left:8px;">HTML Accessibility Auditor</span>
       </div>
-      <div class="flex items-center gap-3">
-        <select class="bg-gray-100 border border-gray-300 rounded-lg px-3 py-1 text-sm">
-          <option>All Rules</option>
-          <option>WCAG 2.1</option>
-          <option>ARIA</option>
-          <option>Contrast</option>
-        </select>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="muted" id="ruleCount">12 WCAG rules</span>
+        <button class="toggle" id="themeToggle" aria-label="Toggle color theme">Theme</button>
       </div>
     </div>
   </header>
 
-  <main class="px-6 pb-6">
-    <div class="max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-        <!-- Compliance Score -->
-        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-          <h3 class="text-lg font-medium text-gray-900 mb-4">WCAG Compliance Score</h3>
-          <div class="wcag-gauge bg-gray-200" style="width: 100%"><div class="wcag-gauge bg-green-500" style="width: 82%"></div><span class="text-xs text-gray-500 ml-2">82/100</span></div>
-          <p class="text-gray-500 mt-2">Level AA</p>
-        </div>
+  <main class="wrap" style="padding-top:20px;padding-bottom:28px;">
+    <div class="grid grid-3" style="margin-bottom:16px;">
+      <div class="card fade-in">
+        <p class="label">WCAG Compliance Score</p>
+        <p style="margin:8px 0 4px;"><span class="big" id="score">82</span><span class="muted" style="font-size:18px;"> /100</span></p>
+        <div class="gauge" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Compliance score"><div id="gaugeFill" style="width:82%"></div></div>
+        <p class="muted" style="margin-top:8px;" id="level">Level AA</p>
+      </div>
 
-        <!-- Rule Distribution -->
-        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-          <h3 class="text-lg font-medium text-gray-900 mb-4">Rule Distribution</h3>
-          <div class="grid grid-cols-3 gap-2 text-xs">
-            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">Passed</span><span class="text-gray-400">85</span></div>
-            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">Warnings</span><span class="text-gray-400">12</span></div>
-            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">Failed</span><span class="text-gray-400">8</span></div>
-          </div>
-        </div>
-
-        <!-- Issue Summary -->
-        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-          <h3 class="text-lg font-medium text-gray-900 mb-4">Issue Summary</h3>
-          <ul class="list-disc list-inside text-slate-400 space-y-1">
-            <li>Color contrast: 5 issues</li>
-            <li>Missing alt text: 3 issues</li>
-            <li>ARIA labels: 2 issues</li>
-            <li>Focus order: 1 issue</li>
-          </ul>
+      <div class="card fade-in">
+        <p class="label">Rule Distribution</p>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+          <div class="row"><span>Passed</span><span style="font-weight:700;" id="passed">85</span></div>
+          <div class="row"><span>Warnings</span><span style="font-weight:700;color:var(--amber);" id="warnings">12</span></div>
+          <div class="row"><span>Failed</span><span style="font-weight:700;color:var(--rose);" id="failed">8</span></div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-6">
-        <!-- WCAG Details -->
-        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-          <h3 class="text-lg font-medium text-gray-900 mb-4">WCAG 2.1 Details</h3>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">1.4.3 Contrast</span><span class="text-gray-400">AA: 4.5:1</span></div>
-            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">2.4.3 Focus Order</span><span class="text-gray-400">Pass</span></div>
-            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">1.1.1 Non-text Content</span><span class="text-gray-400">85% done</span></div>
-            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">4.1.2 Name, Role, Value</span><span class="text-gray-400">92% done</span></div>
-          </div>
+      <div class="card fade-in">
+        <p class="label">Issue Summary</p>
+        <div id="filters" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;" role="group" aria-label="Filter issues by severity">
+          <span class="chip active" data-filter="all" tabindex="0">All</span>
+          <span class="chip" data-filter="critical" tabindex="0">Critical</span>
+          <span class="chip" data-filter="high" tabindex="0">High</span>
+          <span class="chip" data-filter="medium" tabindex="0">Medium</span>
+          <span class="chip" data-filter="low" tabindex="0">Low</span>
         </div>
+        <ul id="issueList" style="list-style:none;margin:0;padding:0;"></ul>
+      </div>
+    </div>
 
-        <!-- Browser Support -->
-        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-          <h3 class="text-lg font-medium text-gray-900 mb-4">Browser Support</h3>
-          <div class="grid grid-cols-3 gap-2 text-xs">
-            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">Chrome</span><span class="text-gray-400">✓</span></div>
-            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">Firefox</span><span class="text-gray-400">✓</span></div>
-            <div class="bg-gray-100 rounded p-2"><span class="text-gray-500">Safari</span><span class="text-gray-400">✓</span></div>
-          </div>
+    <div class="card fade-in" style="margin-bottom:16px;">
+      <p class="label" style="margin-bottom:10px;">WCAG 2.1 Details</p>
+      <div class="grid grid-4">
+        <div class="box">
+          <p class="muted">1.4.3 Contrast</p>
+          <p style="font-weight:700;margin-top:4px;">AA 4.5:1</p>
+        </div>
+        <div class="box">
+          <p class="muted">2.4.3 Focus Order</p>
+          <p style="font-weight:700;margin-top:4px;color:var(--emerald);">Pass</p>
+        </div>
+        <div class="box">
+          <p class="muted">1.1.1 Non-text Content</p>
+          <p style="font-weight:700;margin-top:4px;">85% done</p>
+        </div>
+        <div class="box">
+          <p class="muted">4.1.2 Name, Role, Value</p>
+          <p style="font-weight:700;margin-top:4px;">92% done</p>
         </div>
       </div>
+    </div>
+
+    <div class="card fade-in" style="font-size:14px;">
+      <p>Export the full report as JSON from your code:</p>
+      <p style="margin-top:6px;font-family:ui-monospace,monospace;font-size:13px;color:var(--text-muted);">JSON.stringify(auditor.audit(html))</p>
+      <p style="margin-top:10px;" class="muted">a11y-scope v1.0.0 · 12 WCAG rules · <a href="https://github.com/nikhilgiri047/a11y-scope">Read the docs</a></p>
     </div>
   </main>
 
-  <footer class="bg-gray-100 text-xs text-gray-500 py-4 px-6 border-t border-gray-200">
-    <div class="max-w-7xl mx-auto">
-      <p>a11y-scope v1.0.0 · 8 WCAG rules · <a href="#" class="text-blue-600 hover:underline">Export report</a></p>
-    </div>
-  </footer>
+  <script>
+    (function () {
+      const issues = [
+        { sev: 'critical', text: 'Color contrast', count: 5 },
+        { sev: 'high', text: 'Missing alt text', count: 3 },
+        { sev: 'high', text: 'ARIA labels', count: 2 },
+        { sev: 'medium', text: 'Focus order', count: 1 }
+      ];
+
+      const list = document.getElementById('issueList');
+      function render(filter) {
+        list.innerHTML = '';
+        issues
+          .filter(i => filter === 'all' || i.sev === filter)
+          .forEach(i => {
+            const li = document.createElement('li');
+            li.className = 'issue';
+            li.innerHTML = '<span class="dot ' + i.sev + '" aria-hidden="true"></span>' +
+              '<span style="flex:1;">' + i.text + ': <strong>' + i.count + '</strong> issue' + (i.count > 1 ? 's' : '') + '</span>';
+            list.appendChild(li);
+          });
+        if (!list.children.length) {
+          const li = document.createElement('li');
+          li.className = 'issue';
+          li.textContent = 'No issues in this severity.';
+          list.appendChild(li);
+        }
+      }
+      render('all');
+
+      const filters = document.getElementById('filters');
+      filters.addEventListener('click', function (e) {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        filters.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        render(chip.dataset.filter);
+      });
+      filters.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.target.click();
+        }
+      });
+
+      // Theme
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const stored = localStorage.getItem('a11y-theme');
+      if (stored) root.setAttribute('data-theme', stored);
+      btn.addEventListener('click', function () {
+        const current = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('a11y-theme', next);
+      });
+    })();
+  </script>
 </body>
 </html>
