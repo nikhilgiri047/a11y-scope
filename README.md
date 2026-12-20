@@ -1,5 +1,7 @@
 # a11y-scope
 
+> **12 WCAG 2.1 rules. Zero dependencies. Runs offline. Gives your page a 0-100 health score.**
+
 Audit any HTML page for WCAG accessibility issues — offline, in one command. a11y-scope is a zero-dependency Node.js library and dashboard that checks HTML against 12 WCAG 2.1 rules, explains every failure in plain English, and gives the page a 0-100 health score.
 
 **Who it's for:** front-end developers checking pages before release, QA and accessibility testers triaging WCAG failures, and teams adding an accessibility gate to CI.
@@ -203,6 +205,18 @@ Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) fi
 npm install
 npm test
 ```
+
+## Roadmap
+
+- [ ] Parse external CSS for contrast checks
+- [ ] More rules (keyboard, screen reader, motion)
+- [ ] HTML report output
+- [ ] GitHub Action for CI
+- [ ] VS Code extension
+
+## Star this repo
+
+If a11y-scope helps you catch accessibility issues, please star the repo. It helps others discover the project.
 
 ## Star history
 
